@@ -1,68 +1,4 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
-
-const steps = [
-  {
-    id: 1,
-    step: '01',
-    title: 'Open',
-    description: 'Take one 2g Golden Elixir sachet.',
-    image: '/products/ritual-open.jpg',
-    alt: 'Hands tearing open a Golden Elixir sachet'
-  },
-  {
-    id: 2,
-    step: '02',
-    title: 'Pour',
-    description: 'Empty into warm milk or water.',
-    image: '/products/ritual-pour.jpg',
-    alt: 'Golden turmeric powder pouring into warm milk'
-  },
-  {
-    id: 3,
-    step: '03',
-    title: 'Stir',
-    description: 'Mix well until evenly blended.',
-    image: '/products/ritual-stir.jpg',
-    alt: 'Teaspoon stirring golden turmeric milk'
-  },
-  {
-    id: 4,
-    step: '04',
-    title: 'Enjoy',
-    description: 'Enjoy your golden wellness drink.',
-    image: '/products/golden-ritual.webp',
-    alt: 'Golden Elixir prepared drink'
-  }
-];
-
-const RitualStepCard = ({ item }) => {
-  const [ref, isVisible] = useIntersectionObserver({ triggerOnce: true, threshold: 0.12 });
-
-  return (
-    <div
-      ref={ref}
-      className={`ritual-photo-card reveal-up ${isVisible ? 'is-visible' : ''}`}
-    >
-      <div className="ritual-photo-wrap">
-        <img
-          src={item.image}
-          alt={item.alt}
-          loading="lazy"
-          className="ritual-photo-img"
-        />
-      </div>
-      <div className="ritual-photo-caption">
-        <h3 className="ritual-photo-title">
-          <span style={{ color: '#B99A55', marginRight: '0.5rem', fontWeight: 500 }}>{item.step}</span>
-          {item.title}
-        </h3>
-        <p className="ritual-photo-desc">{item.description}</p>
-      </div>
-    </div>
-  );
-};
 
 const CommitmentSection = () => {
   return (
@@ -101,9 +37,19 @@ const CommitmentSection = () => {
           </div>
         </div>
         <div className="commitment-right">
-          {steps.map(item => (
-            <RitualStepCard key={item.id} item={item} />
-          ))}
+          <div className="ritual-video-wrap">
+            <video
+              className="ritual-video"
+              src="/videos/rv_prep.mp4"
+              poster="/videos/rv_prep_poster.webp"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Golden Elixir preparation ritual video"
+            />
+          </div>
         </div>
       </div>
     </section>
