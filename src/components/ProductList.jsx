@@ -4,6 +4,7 @@ import { ShoppingBag, Check } from 'lucide-react';
 import { AppContext } from '../context/AppContext';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { motion } from 'framer-motion';
+import NotifyMeButton from './NotifyMeButton';
 
 const ProductList = ({ hideHeader = false, title = "Explore Our Products", subtitle = "", centeredHeader = false }) => {
   const { products, addCartItem } = useContext(AppContext);
@@ -149,7 +150,7 @@ const ProductList = ({ hideHeader = false, title = "Explore Our Products", subti
                     if (imgWrapper) imgWrapper.style.boxShadow = '0 15px 35px rgba(20, 52, 32, 0.1)';
                     const mainImg = e.currentTarget.querySelector('.product-image-main');
                     const hoverImg = e.currentTarget.querySelector('.product-image-hover');
-                    if (mainImg && hoverImg && product.image !== product.hoverImage) {
+                    if (!product.isComingSoon && mainImg && hoverImg && product.image !== product.hoverImage) {
                       mainImg.style.opacity = '0';
                       hoverImg.style.opacity = '1';
                     }
@@ -160,7 +161,7 @@ const ProductList = ({ hideHeader = false, title = "Explore Our Products", subti
                     if (imgWrapper) imgWrapper.style.boxShadow = '0 10px 30px rgba(20, 52, 32, 0.05)';
                     const mainImg = e.currentTarget.querySelector('.product-image-main');
                     const hoverImg = e.currentTarget.querySelector('.product-image-hover');
-                    if (mainImg && hoverImg && product.image !== product.hoverImage) {
+                    if (!product.isComingSoon && mainImg && hoverImg && product.image !== product.hoverImage) {
                       mainImg.style.opacity = '1';
                       hoverImg.style.opacity = '0';
                     }
@@ -193,7 +194,8 @@ const ProductList = ({ hideHeader = false, title = "Explore Our Products", subti
                         height: '100%',
                         objectFit: 'cover',
                         transition: 'opacity 0.4s ease',
-                        opacity: 1,
+                        opacity: product.isComingSoon ? 0.42 : 1,
+                        filter: product.isComingSoon ? 'grayscale(22%)' : 'none',
                         zIndex: 2
                       }}
                     />
@@ -281,26 +283,7 @@ const ProductList = ({ hideHeader = false, title = "Explore Our Products", subti
                       }}
                     >
                       {product.isComingSoon ? (
-                        <button
-                          type="button"
-                          disabled
-                          style={{
-                            width: '100%',
-                            padding: '0.7rem 1rem',
-                            backgroundColor: '#E9EDE5',
-                            color: '#143420',
-                            border: '1px solid rgba(20, 52, 32, 0.15)',
-                            borderRadius: '6px',
-                            fontSize: '0.8rem',
-                            fontWeight: '700',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.06em',
-                            cursor: 'not-allowed',
-                            opacity: 0.8
-                          }}
-                        >
-                          {product.ctaLabel}
-                        </button>
+                        <NotifyMeButton productName={product.name} />
                       ) : (
                         <>
                           <span

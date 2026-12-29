@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Plus, Minus, Leaf, Package, ShoppingBag, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { AppContext } from '../context/AppContext';
+import NotifyMeButton from '../components/NotifyMeButton';
 
 const galleryImages = [
   { src: '/products/golden-elixir-box.webp', alt: 'Golden Elixir Box' },
@@ -118,7 +119,7 @@ const ProductDetail = () => {
       style={{
         paddingTop: 'calc(var(--header-height) + 2rem)',
         minHeight: '100vh',
-        background: '#FAF9F5',
+        background: '#FFF0DB',
         color: '#242824',
         fontFamily: '"Inter", sans-serif'
       }}
@@ -537,7 +538,7 @@ const ProductDetail = () => {
                   src={item.image}
                   alt={item.name}
                   loading="lazy"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: 0.42, filter: 'grayscale(22%)' }}
                 />
               </div>
               <div>
@@ -558,7 +559,8 @@ const ProductDetail = () => {
                   Coming Soon
                 </span>
                 <h4 style={{ fontSize: '1.2rem', fontWeight: '600', color: '#143420', margin: '0 0 0.25rem 0' }}>{item.name}</h4>
-                <p style={{ opacity: 0.75, fontSize: '0.9rem', color: '#242824', margin: 0 }}>{item.subtitle}</p>
+                <p style={{ opacity: 0.75, fontSize: '0.9rem', color: '#242824', margin: '0 0 0.75rem 0' }}>{item.subtitle}</p>
+                <NotifyMeButton productName={item.name} />
               </div>
             </div>
           ))}

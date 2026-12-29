@@ -12,8 +12,8 @@ const Home = () => {
   return (
     <main>
       <Hero />
-      <ShopByBenefit />
       <ProductList />
+      <ShopByBenefit />
       <BenefitBanner />
       <FeatureSection />
       <CommitmentSection />
