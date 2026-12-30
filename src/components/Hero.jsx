@@ -69,15 +69,18 @@ const Hero = () => {
           aria-label="Golden Elixir showcase animation"
         />
 
-        <h1 className={`hero-video-title ${showOverlay ? 'is-visible' : ''}`}>
-          <span className="hero-title-mask">
-            <span className="hero-title-line hero-title-line-1">Your Golden</span>
-          </span>
-          <span className="hero-title-mask hero-title-mask-2">
-            <span className="hero-title-rule" aria-hidden="true" />
-            <span className="hero-title-line hero-title-line-2">Ritual</span>
-          </span>
-        </h1>
+        <div className={`hero-video-copy ${showOverlay ? 'is-visible' : ''}`}>
+          <span className="hero-video-eyebrow">Crafted with Natural Spices</span>
+          <h1 className="hero-video-title">
+            <span className="hero-title-mask">
+              <span className="hero-title-line hero-title-line-1">Warmth in</span>
+            </span>
+            <span className="hero-title-mask hero-title-mask-2">
+              <span className="hero-title-rule" aria-hidden="true" />
+              <span className="hero-title-line hero-title-line-2">Every Cup</span>
+            </span>
+          </h1>
+        </div>
 
         <Link
           to="/#shop"

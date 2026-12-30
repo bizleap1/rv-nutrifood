@@ -1317,11 +1317,41 @@ html body.theme-white .hero.hero-video-section {
   display: block;
 }
 
-.hero-video-stage h1.hero-video-title {
+.hero-video-copy {
   position: absolute;
   left: 10.3125%;
   bottom: 44%;
-  width: 38%;
+  width: 39%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(4px, 0.7vw, 11px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-video-eyebrow {
+  display: inline-block;
+  color: #9C7E3B;
+  font-family: var(--font-main);
+  font-size: clamp(6px, 0.85vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.hero-video-copy.is-visible .hero-video-eyebrow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-video-stage h1.hero-video-title {
   margin: 0;
   color: #143420;
   font-family: var(--font-main);
@@ -1330,8 +1360,6 @@ html body.theme-white .hero.hero-video-section {
   line-height: 1.06 !important;
   letter-spacing: -0.02em;
   text-align: left;
-  pointer-events: none;
-  z-index: 3;
 }
 
 .hero-title-mask {
@@ -1369,12 +1397,12 @@ html body.theme-white .hero.hero-video-section {
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
 }
 
-.hero-video-stage h1.hero-video-title.is-visible .hero-title-line {
+.hero-video-copy.is-visible .hero-title-line {
   transform: translateY(0);
   opacity: 1;
 }
 
-.hero-video-stage h1.hero-video-title.is-visible .hero-title-rule {
+.hero-video-copy.is-visible .hero-title-rule {
   transform: scaleX(1);
 }
 
@@ -1638,11 +1666,20 @@ html body.theme-white .science-icon-img {
     padding: 0 2px;
   }
 
+  .hero-video-copy {
+    bottom: 44.5% !important;
+    width: 46% !important;
+    gap: 3px;
+  }
+
+  .hero-video-eyebrow {
+    font-size: clamp(5.5px, 1.45vw, 8px);
+    letter-spacing: 0.09em;
+  }
+
   .hero-video-stage h1.hero-video-title {
     font-size: clamp(14px, 4vw, 23px) !important;
     line-height: 1.05 !important;
-    bottom: 44.5% !important;
-    width: 44% !important;
   }
 
   .hero-container {
@@ -7693,6 +7730,27 @@ pre,
 kbd,
 samp {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Hero headline matches About Us hero typography (Manrope 600, tight tracking) */
+.hero-video-stage h1.hero-video-title,
+.hero-video-stage h1.hero-video-title .hero-title-line {
+  font-family: 'Manrope', sans-serif !important;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  color: #143420;
+  font-size: clamp(14px, 4.1vw, 62px) !important;
+  line-height: 1.08 !important;
+}
+
+@media (max-width: 768px) {
+  .hero-video-stage h1.hero-video-title,
+  .hero-video-stage h1.hero-video-title .hero-title-line {
+    font-size: clamp(13px, 3.85vw, 22px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* Notify Me inline form & Home ritual steps */
