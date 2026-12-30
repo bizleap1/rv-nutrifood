@@ -6291,14 +6291,48 @@ html body.theme-white .science-page-container .ingredient-arch-name {
 }
 
 @media (max-width: 520px) {
+  .science-hero-section {
+    padding-top: calc(var(--header-height) + 1.4rem) !important;
+    padding-bottom: 1.15rem !important;
+  }
+
+  .science-hero-section h1 {
+    font-size: 1.65rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .science-hero-section p {
+    font-size: 0.9rem !important;
+  }
+
+  .science-arch-section {
+    padding: 0.35rem 0 2rem 0 !important;
+  }
+
   .ingredient-arch-grid {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-    max-width: 340px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 0.85rem;
+    max-width: 100%;
   }
 
   .ingredient-arch-card.is-staggered {
     margin-top: 0;
+  }
+
+  .ingredient-arch-frame {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.55rem;
+  }
+
+  .ingredient-arch-name {
+    font-size: 0.95rem !important;
+    margin: 0 0 0.2rem 0 !important;
+    line-height: 1.2 !important;
+  }
+
+  .ingredient-arch-desc {
+    font-size: 0.76rem !important;
+    line-height: 1.35 !important;
   }
 }
 
@@ -7912,5 +7946,273 @@ samp {
 
   .notify-me-row {
     flex-direction: column;
+  }
+}
+
+/* Compact mobile landing page sizing & tighter vertical gaps */
+@media (max-width: 768px) {
+  .product-section {
+    padding: 1.75rem 0 1.35rem !important;
+  }
+
+  .product-section .section-header {
+    margin-bottom: 1.1rem !important;
+    gap: 0.45rem !important;
+  }
+
+  .product-section .section-header h2 {
+    font-size: 1.45rem !important;
+  }
+
+  .product-grid.mobile-carousel {
+    gap: 0.75rem !important;
+    padding-bottom: 0.25rem !important;
+    scroll-snap-type: x mandatory !important;
+    align-items: stretch !important;
+  }
+
+  .product-grid.mobile-carousel > * {
+    flex: 0 0 58% !important;
+    max-width: 225px !important;
+    scroll-snap-align: start !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .product-section .product-card {
+    gap: 0.6rem !important;
+  }
+
+  .product-section .product-image-wrapper {
+    border-radius: 10px !important;
+    aspect-ratio: 5 / 4 !important;
+  }
+
+  .product-section .product-info {
+    gap: 0.38rem !important;
+  }
+
+  .product-section .product-info .product-name {
+    font-size: 0.88rem !important;
+    line-height: 1.2 !important;
+    margin: 0 0 0.3rem 0 !important;
+  }
+
+  .product-section .product-info .badge {
+    font-size: 0.56rem !important;
+    padding: 0.2rem 0.42rem !important;
+    letter-spacing: 0.03em !important;
+  }
+
+  .product-section .product-info .product-subtitle {
+    font-size: 0.74rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .product-section .product-info .shop-now-btn {
+    padding: 0.48rem 0.6rem !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  .product-section .product-info button[aria-label="Add to Cart"] {
+    padding: 0.42rem !important;
+  }
+
+  .product-section .product-info button[aria-label="Add to Cart"] svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .product-section .product-view-all-wrap {
+    margin-top: 1.15rem !important;
+  }
+
+  .product-section .product-view-all-wrap a {
+    padding: 0.55rem 1.2rem !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Landing page ingredients: compact 2x2 grid */
+  .benefit-panels-section {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex-direction: unset !important;
+  }
+
+  .benefit-panel {
+    position: relative !important;
+    min-height: 122px !important;
+    height: 122px !important;
+    border-right: 1px solid rgba(255, 240, 219, 0.65) !important;
+    border-bottom: 1px solid rgba(255, 240, 219, 0.65) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .benefit-panel .panel-overlay {
+    background: linear-gradient(to top, rgba(255, 246, 232, 0.9) 0%, rgba(255, 246, 232, 0.5) 42%, transparent 82%) !important;
+  }
+
+  .benefit-panel:nth-child(even) {
+    border-right: none !important;
+  }
+
+  .benefit-panel:nth-last-child(-n+2) {
+    border-bottom: none !important;
+  }
+
+  .benefit-panel .panel-rotated-text {
+    position: absolute !important;
+    transform: none !important;
+    top: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    left: 0.65rem !important;
+    bottom: 0.6rem !important;
+    right: 0.55rem !important;
+    white-space: normal !important;
+    text-align: left !important;
+  }
+
+  .benefit-panel .panel-rotated-text span {
+    font-size: 0.56rem !important;
+    margin-top: 0.1rem !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  /* Trust banner */
+  .benefit-banner {
+    padding: 1.35rem 1.25rem !important;
+    gap: 0.85rem !important;
+  }
+
+  .benefit-banner .banner-item {
+    gap: 0.7rem !important;
+    font-size: 0.84rem !important;
+  }
+
+  .benefit-banner .banner-item svg {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  /* The Goodness of Curcumin feature section */
+  .feature-section {
+    padding: 1.75rem 1.25rem !important;
+    gap: 1.1rem !important;
+  }
+
+  .feature-image-wrapper {
+    border-radius: 12px !important;
+    overflow: hidden !important;
+  }
+
+  .feature-image {
+    width: 100% !important;
+    height: 205px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  .feature-content {
+    padding: 0 !important;
+  }
+
+  .feature-title {
+    font-size: 1.55rem !important;
+    line-height: 1.12 !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .feature-desc {
+    font-size: 0.92rem !important;
+    margin-bottom: 0.9rem !important;
+  }
+
+  .feature-content ul {
+    font-size: 0.86rem !important;
+    margin: 0 0 1.15rem 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  .feature-content ul li {
+    margin-bottom: 0.55rem !important;
+    gap: 0.55rem !important;
+  }
+
+  .feature-content ul li:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .feature-content ul li svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .feature-btn {
+    padding: 0.65rem 1.25rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .feature-btn-wrapper {
+    justify-content: flex-start !important;
+  }
+
+  /* Four simple steps / video section */
+  .commitment-section {
+    padding: 1.75rem 0 2.15rem !important;
+  }
+
+  .commitment-container {
+    gap: 1.15rem !important;
+  }
+
+  .ritual-sticky-heading .hero-eyebrow {
+    font-size: 11px !important;
+    margin-bottom: 0.45rem !important;
+  }
+
+  .ritual-sticky-heading h2 {
+    font-size: 1.48rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .ritual-sticky-heading p {
+    font-size: 0.88rem !important;
+    margin: 0.45rem 0 0.85rem 0 !important;
+  }
+
+  .commitment-steps-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem 0.85rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .commitment-step-item {
+    gap: 0.45rem !important;
+  }
+
+  .commitment-step-num {
+    font-size: 0.78rem !important;
+  }
+
+  .commitment-step-copy strong {
+    font-size: 0.9rem !important;
+  }
+
+  .commitment-step-copy span {
+    font-size: 0.74rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .commitment-section .core-hero-btn {
+    padding: 0.6rem 1.15rem !important;
+    font-size: 0.76rem !important;
   }
 }

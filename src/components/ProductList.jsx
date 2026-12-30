@@ -76,7 +76,7 @@ const ProductList = ({ hideHeader = false, title = "Explore Our Products", subti
         if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 10) {
           container.scrollTo({ left: 0, behavior: 'smooth' });
         } else {
-          container.scrollBy({ left: container.clientWidth * 0.85, behavior: 'smooth' });
+          container.scrollBy({ left: container.clientWidth * 0.62, behavior: 'smooth' });
         }
       }, 3000);
     }
@@ -363,7 +363,7 @@ const ProductList = ({ hideHeader = false, title = "Explore Our Products", subti
           })}
         </motion.div>
 
-        <div style={{ marginTop: '2.25rem', display: 'flex', justifyContent: 'flex-start' }}>
+        <div className="product-view-all-wrap" style={{ marginTop: '2.25rem', display: 'flex', justifyContent: 'flex-start' }}>
           <Link
             to="/shop"
             style={{

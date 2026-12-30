@@ -124,6 +124,7 @@ const Science = () => {
     <main className="science-page-container" style={{ backgroundColor: '#FFF0DB', color: '#242824', minHeight: '100vh' }}>
       {/* Header */}
       <section
+        className="science-hero-section"
         style={{
           paddingTop: 'calc(var(--header-height) + 2.75rem)',
           paddingBottom: '2.25rem',
@@ -181,7 +182,7 @@ const Science = () => {
       </section>
 
       {/* Staggered Arch Ingredients Grid */}
-      <section style={{ padding: '0.75rem 0 4rem 0', backgroundColor: '#FFF0DB' }}>
+      <section className="science-arch-section" style={{ padding: '0.75rem 0 4rem 0', backgroundColor: '#FFF0DB' }}>
         <div className="container">
           <div ref={archGridRef} className="ingredient-arch-grid">
             {ingredientsList.map((item, idx) => {
