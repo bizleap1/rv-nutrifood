@@ -5,7 +5,6 @@ import { useLenis } from 'lenis/react';
 const Hero = () => {
   const lenis = useLenis();
   const videoRef = useRef(null);
-  const lastTimeRef = useRef(0);
   const [showOverlay, setShowOverlay] = useState(false);
 
   useEffect(() => {
@@ -13,17 +12,17 @@ const Hero = () => {
     if (!video) return;
 
     const handleTimeUpdate = () => {
-      const t = video.currentTime;
-      // Reset reveal cleanly when the looping video restarts from the beginning
-      if (t < lastTimeRef.current && t < 0.8) {
-        setShowOverlay(false);
-      } else if (t >= 1.9) {
+      if (video.currentTime >= 1.9) {
         setShowOverlay(true);
       }
-      lastTimeRef.current = t;
+    };
+
+    const handleEnded = () => {
+      setShowOverlay(true);
     };
 
     video.addEventListener('timeupdate', handleTimeUpdate);
+    video.addEventListener('ended', handleEnded);
 
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
@@ -34,6 +33,7 @@ const Hero = () => {
 
     return () => {
       video.removeEventListener('timeupdate', handleTimeUpdate);
+      video.removeEventListener('ended', handleEnded);
     };
   }, []);
 
@@ -61,7 +61,6 @@ const Hero = () => {
           src="/videos/hero_showcase.mp4"
           poster="/videos/hero_showcase_first.webp"
           autoPlay
-          loop
           muted
           playsInline
           preload="auto"
@@ -72,11 +71,11 @@ const Hero = () => {
 
         <h1 className={`hero-video-title ${showOverlay ? 'is-visible' : ''}`}>
           <span className="hero-title-mask">
-            <span className="hero-title-line hero-title-line-1">Rooted in</span>
+            <span className="hero-title-line hero-title-line-1">Your Golden</span>
           </span>
           <span className="hero-title-mask hero-title-mask-2">
             <span className="hero-title-rule" aria-hidden="true" />
-            <span className="hero-title-line hero-title-line-2">Meghalaya</span>
+            <span className="hero-title-line hero-title-line-2">Ritual</span>
           </span>
         </h1>
 

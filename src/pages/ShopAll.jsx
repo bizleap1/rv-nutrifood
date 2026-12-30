@@ -4,7 +4,6 @@ import { ShoppingBag, Check } from 'lucide-react';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { AppContext } from '../context/AppContext';
 import { motion } from 'framer-motion';
-import NotifyMeButton from '../components/NotifyMeButton';
 
 const ShopAll = () => {
   const { products, addCartItem } = useContext(AppContext);
@@ -24,31 +23,72 @@ const ShopAll = () => {
   const shopItems = [
     {
       ...goldenElixir,
+      id: "golden-elixir",
+      productId: goldenElixir.id,
       image: "/products/golden-elixir-sachets.webp",
       hoverImage: "/products/golden-elixir-box.webp",
-      badge: "30 Sachets × 2g | 60g",
-      ctaLabel: "Shop Now",
-      isComingSoon: false
+      packSize: goldenElixir.packSize || goldenElixir.servings || "30 Sachets × 2g | 60g",
+      ctaLabel: "Shop Now"
     },
     {
-      id: "placeholder-capsules",
-      name: "Wellness Capsules",
-      subtitle: "RV Nutrifoods",
-      image: "/products/wellness-capsules.jpg",
-      hoverImage: "/products/wellness-capsules-hover.jpg",
-      badge: "Coming Soon",
-      ctaLabel: "Coming Soon",
-      isComingSoon: true
+      ...(products.find(p => p.id === 4) || {
+        id: 4,
+        name: "Curcumin Gummies",
+        subtitle: "RV Nutrifoods",
+        price: null,
+        packSize: "",
+        image: "/products/curcumin-gummies.jpg",
+        hoverImage: "/products/curcumin-gummies.jpg",
+        flavors: []
+      }),
+      id: "coming-soon-curcumin-gummies",
+      productId: 4,
+      ctaLabel: "Shop Now"
     },
     {
-      id: "placeholder-powder",
-      name: "Nutrition Powder",
-      subtitle: "RV Nutrifoods",
-      image: "/products/nutrition-powder.jpg",
-      hoverImage: "/products/nutrition-powder-hover.jpg",
-      badge: "Coming Soon",
-      ctaLabel: "Coming Soon",
-      isComingSoon: true
+      ...(products.find(p => p.id === 5) || {
+        id: 5,
+        name: "Seabuckthorn Biotin Gummies",
+        subtitle: "RV Nutrifoods",
+        price: null,
+        packSize: "",
+        image: "/products/seabuckthorn-biotin-gummies.jpg",
+        hoverImage: "/products/seabuckthorn-biotin-gummies.jpg",
+        flavors: []
+      }),
+      id: "coming-soon-seabuckthorn-biotin-gummies",
+      productId: 5,
+      ctaLabel: "Shop Now"
+    },
+    {
+      ...(products.find(p => p.id === 6) || {
+        id: 6,
+        name: "Acidity Relief Gummies",
+        subtitle: "RV Nutrifoods",
+        price: null,
+        packSize: "",
+        image: "/products/acidity-relief-gummies.jpg",
+        hoverImage: "/products/acidity-relief-gummies.jpg",
+        flavors: []
+      }),
+      id: "coming-soon-acidity-relief-gummies",
+      productId: 6,
+      ctaLabel: "Shop Now"
+    },
+    {
+      ...(products.find(p => p.id === 7) || {
+        id: 7,
+        name: "Acidity Relief Powder",
+        subtitle: "RV Nutrifoods",
+        price: null,
+        packSize: "",
+        image: "/products/acidity-relief-powder.jpg",
+        hoverImage: "/products/acidity-relief-powder.jpg",
+        flavors: []
+      }),
+      id: "coming-soon-acidity-relief-powder",
+      productId: 7,
+      ctaLabel: "Shop Now"
     }
   ];
 
@@ -110,12 +150,16 @@ const ShopAll = () => {
             transition={{ duration: 0.5 }}
           >
             {shopItems.map((product, index) => {
-              const CardWrapper = product.isComingSoon ? 'div' : Link;
-              const wrapperProps = product.isComingSoon ? {} : { to: `/product/${product.id}` };
+              const hasPrice = typeof product.price === 'number' && Number.isFinite(product.price) && product.price > 0;
+              const targetProductId = product.productId ?? product.id;
+              const canPurchase = hasPrice;
+              const CardWrapper = canPurchase ? Link : 'div';
+              const wrapperProps = canPurchase ? { to: `/product/${targetProductId}` } : {};
 
               return (
                 <motion.div
                   key={product.id}
+                  id={String(product.id)}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
@@ -132,7 +176,7 @@ const ShopAll = () => {
                       height: '100%',
                       transition: 'transform 0.3s ease',
                       gap: '1rem',
-                      cursor: product.isComingSoon ? 'default' : 'pointer'
+                      cursor: canPurchase ? 'pointer' : 'default'
                     }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.transform = 'translateY(-6px)';
@@ -160,7 +204,7 @@ const ShopAll = () => {
                     <div
                       className="product-image-wrapper"
                       style={{
-                        backgroundColor: '#FFF8EE',
+                        backgroundColor: product.isPortraitPack ? '#F3EEE4' : '#FFF8EE',
                         borderRadius: '12px',
                         border: '1px solid rgba(20, 52, 32, 0.1)',
                         display: 'flex',
@@ -184,8 +228,7 @@ const ShopAll = () => {
                           height: '100%',
                           objectFit: 'cover',
                           transition: 'opacity 0.4s ease',
-                          opacity: product.isComingSoon ? 0.42 : 1,
-                          filter: product.isComingSoon ? 'grayscale(22%)' : 'none',
+                          opacity: 1,
                           zIndex: 2
                         }}
                       />
@@ -223,7 +266,7 @@ const ShopAll = () => {
                         >
                           {product.name}
                         </h3>
-                        {!product.isComingSoon && (
+                        {product.packSize && (
                           <span
                             className="badge"
                             style={{
@@ -238,7 +281,7 @@ const ShopAll = () => {
                               display: 'inline-block'
                             }}
                           >
-                            {product.badge}
+                            {product.packSize}
                           </span>
                         )}
                       </div>
@@ -257,54 +300,66 @@ const ShopAll = () => {
                         {product.subtitle}
                       </p>
 
-                      {!product.isComingSoon && (
+                      {hasPrice && (
                         <div style={{ fontSize: '1.1rem', fontWeight: '700', color: '#143420' }}>
-                          ₹{product.price || 600}
+                          ₹{product.price}
                         </div>
                       )}
 
                       <div style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        {product.isComingSoon ? (
-                          <NotifyMeButton productName={product.name} />
-                        ) : (
-                          <>
-                            <span
-                              style={{
-                                padding: '0.7rem 1.4rem',
-                                backgroundColor: '#143420',
-                                color: '#FFFFFF',
-                                border: '1px solid #143420',
-                                borderRadius: '6px',
-                                fontSize: '0.75rem',
-                                fontWeight: '700',
-                                textTransform: 'uppercase',
-                                letterSpacing: '0.05em',
-                                textAlign: 'center',
-                                whiteSpace: 'nowrap'
-                              }}
-                            >
-                              {product.ctaLabel}
-                            </span>
-                            <button
-                              type="button"
-                              aria-label="Add to Cart"
-                              onClick={(e) => handleAddToCart(e, goldenElixir)}
-                              style={{
-                                padding: '0.62rem',
-                                background: 'transparent',
-                                border: '1px solid #143420',
-                                borderRadius: '6px',
-                                cursor: 'pointer',
-                                color: '#143420',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
-                              }}
-                            >
-                              {addedItems[product.id] ? <Check size={16} /> : <ShoppingBag size={16} />}
-                            </button>
-                          </>
-                        )}
+                        <button
+                          type="button"
+                          disabled={!hasPrice}
+                          aria-disabled={!hasPrice}
+                          title={!hasPrice ? 'Set a price in AppContext.jsx to enable purchasing' : undefined}
+                          className="shop-now-btn"
+                          style={{
+                            padding: '0.7rem 1.4rem',
+                            backgroundColor: '#143420',
+                            color: '#FFFFFF',
+                            border: '1px solid #143420',
+                            borderRadius: '6px',
+                            fontSize: '0.75rem',
+                            fontWeight: '700',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.05em',
+                            textAlign: 'center',
+                            whiteSpace: 'nowrap',
+                            opacity: hasPrice ? 1 : 0.45,
+                            cursor: hasPrice ? 'pointer' : 'not-allowed'
+                          }}
+                        >
+                          {product.ctaLabel}
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Add to Cart"
+                          disabled={!hasPrice}
+                          aria-disabled={!hasPrice}
+                          title={!hasPrice ? 'Set a price in AppContext.jsx to enable purchasing' : undefined}
+                          onClick={(e) => {
+                            if (!hasPrice) {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              return;
+                            }
+                            handleAddToCart(e, { ...product, id: targetProductId });
+                          }}
+                          style={{
+                            padding: '0.62rem',
+                            background: 'transparent',
+                            border: '1px solid #143420',
+                            borderRadius: '6px',
+                            cursor: hasPrice ? 'pointer' : 'not-allowed',
+                            opacity: hasPrice ? 1 : 0.45,
+                            color: '#143420',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center'
+                          }}
+                        >
+                          {addedItems[targetProductId] ? <Check size={16} /> : <ShoppingBag size={16} />}
+                        </button>
                       </div>
                     </div>
                   </CardWrapper>

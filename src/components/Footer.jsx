@@ -26,7 +26,7 @@ const Footer = () => {
             aria-label="RV Nutrifoods home"
             style={{
               display: 'inline-block',
-              marginBottom: '0.5rem',
+              marginBottom: '0.75rem',
               textDecoration: 'none',
               background: 'transparent'
             }}
@@ -35,7 +35,7 @@ const Footer = () => {
               src="/brand/rv-logo.png"
               alt="RV Nutrifoods"
               style={{
-                height: '84px',
+                height: '58px',
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',
@@ -43,9 +43,36 @@ const Footer = () => {
               }}
             />
           </Link>
-          <p style={{ color: 'rgba(250, 249, 245, 0.88)', fontSize: '1.05rem', margin: '0.25rem 0 0 0', lineHeight: 1.55, maxWidth: '340px' }}>
+          <p style={{ color: 'rgba(250, 249, 245, 0.88)', fontSize: '1.05rem', margin: '0', lineHeight: 1.55, maxWidth: '340px' }}>
             Rooted in nature. Made for wellness.
           </p>
+
+          <div className="footer-socials" aria-label="Social media">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="RV Nutrifoods on Instagram"
+              className="footer-social-link"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="RV Nutrifoods on Facebook"
+              className="footer-social-link"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+          </div>
 
           <div className="footer-newsletter" id="newsletter">
             <h3 style={{ fontSize: '1.25rem', marginBottom: '0.4rem', fontWeight: 500, color: '#FAF9F5' }}>Stay in the loop.</h3>

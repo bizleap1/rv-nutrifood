@@ -325,7 +325,7 @@ const Science = () => {
           <h2 className="cg-top-title">Consumption Guidelines</h2>
 
           <div className="cg-grid">
-            {/* Left: Animated Tapered Glass */}
+            {/* Left: Clean Minimal Tapered Glass with Dashed Line */}
             <div className="cg-glass-col">
               <svg
                 className="cg-glass-svg"

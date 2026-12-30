@@ -99,7 +99,7 @@ const Checkout = () => {
   };
 
   return (
-    <main className="checkout-page" style={{ paddingTop: 'calc(var(--header-height) + 2.5rem)', paddingBottom: '5rem', background: '#FAF9F5', minHeight: '100vh' }}>
+    <main className="checkout-page" style={{ paddingTop: 'calc(var(--header-height) + 2.5rem)', paddingBottom: '5rem', background: '#FFF0DB', minHeight: '100vh' }}>
       <div className="container" style={{ maxWidth: '1160px' }}>
         <div style={{ marginBottom: '2.5rem' }}>
           <span style={{ display: 'block', fontSize: '13px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#B99A55', marginBottom: '0.4rem' }}>

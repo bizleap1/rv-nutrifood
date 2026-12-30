@@ -1,139 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Plus, Minus } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Plus, ArrowRight, MapPin, Leaf, Clock, Sparkles } from 'lucide-react';
 
-const BotanicalSprig = ({ className }) => (
-  <svg
-    className={className}
-    viewBox="0 0 180 120"
-    fill="none"
-    aria-hidden="true"
-  >
+const DropBowlIcon = () => (
+  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
     <path
-      d="M8 112 C42 74, 88 46, 168 18"
-      stroke="#C5A267"
-      strokeWidth="1.2"
-      strokeLinecap="round"
+      d="M24 7 C24 7, 15 17.5, 15 24 C15 29, 19 33, 24 33 C29 33, 33 29, 33 24 C33 17.5, 24 7, 24 7 Z"
+      stroke="#143420"
+      strokeWidth="2.1"
+      strokeLinejoin="round"
     />
     <path
-      d="M44 79 C38 60, 44 46, 56 42 C60 56, 55 72, 44 79 Z"
-      stroke="#C5A267"
-      strokeWidth="1.1"
+      d="M9 24 H39 C39 32.8, 32.3 39.5, 24 39.5 C15.7 39.5, 9 32.8, 9 24 Z"
+      stroke="#143420"
+      strokeWidth="2.1"
+      strokeLinejoin="round"
     />
     <path
-      d="M52 73 C68 78, 82 76, 92 66 C78 60, 62 63, 52 73 Z"
-      stroke="#C5A267"
-      strokeWidth="1.1"
-    />
-    <path
-      d="M80 54 C74 36, 80 22, 92 18 C96 32, 91 47, 80 54 Z"
-      stroke="#C5A267"
-      strokeWidth="1.1"
-    />
-    <path
-      d="M90 48 C106 54, 122 52, 132 42 C118 35, 102 38, 90 48 Z"
-      stroke="#C5A267"
-      strokeWidth="1.1"
-    />
-    <path
-      d="M118 34 C115 20, 121 10, 132 8 C134 20, 129 30, 118 34 Z"
-      stroke="#C5A267"
-      strokeWidth="1.1"
-    />
-    <path
-      d="M128 30 C142 36, 156 34, 166 26 C153 20, 140 22, 128 30 Z"
-      stroke="#C5A267"
-      strokeWidth="1.1"
-    />
-    <circle cx="68" cy="30" r="2.2" stroke="#C5A267" strokeWidth="1" />
-    <circle cx="106" cy="18" r="1.8" stroke="#C5A267" strokeWidth="1" />
-    <circle cx="144" cy="46" r="2" stroke="#C5A267" strokeWidth="1" />
-  </svg>
-);
-
-const PhilosophyIcon = () => (
-  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <path
-      d="M32 37 C32 27, 32 19, 32 13"
+      d="M19.5 24.5 C19.5 26.8, 21.4 28.5, 23.5 28.5"
       stroke="#C59A4B"
-      strokeWidth="1.8"
+      strokeWidth="1.9"
       strokeLinecap="round"
-    />
-    <path
-      d="M32 24 C23 23, 18 16, 19 9 C27 9, 32 15, 32 24 Z"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M32 20 C39 11, 47 9, 53 12 C51 20, 43 24, 32 20 Z"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M10 43 C15 39, 20 38, 25 40 L34 43 C37 44, 37 48, 33 48 L25 47"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M16 49 L29 53 C34 54, 40 52, 47 47 L53 42 C55 40, 52 36, 48 38 L37 45"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M21 37 C26 35, 38 35, 43 37"
-      stroke="#C59A4B"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const ApproachIcon = () => (
-  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <path
-      d="M38 25 L48 11 C49.5 9, 52.5 11, 51 13 L42 26"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M15 28 H49 C49 41, 42 48, 32 48 C22 48, 15 41, 15 28 Z"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M13 28 H51"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <path
-      d="M23 52 H41"
-      stroke="#143420"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-    />
-    <circle cx="44" cy="44" r="3.2" stroke="#C59A4B" strokeWidth="1.6" />
-    <path
-      d="M44 37 C46 37, 47 39.5, 44 41 C41 39.5, 42 37, 44 37 Z M44 47 C47 48.5, 46 51, 44 51 C42 51, 41 48.5, 44 47 Z M37 44 C37 42, 39.5 41, 41 44 C39.5 47, 37 46, 37 44 Z M47 44 C48.5 41, 51 42, 51 44 C51 46, 48.5 47, 47 44 Z"
-      stroke="#C59A4B"
-      strokeWidth="1.4"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M29 13 L30.2 16.3 L33.5 17.5 L30.2 18.7 L29 22 L27.8 18.7 L24.5 17.5 L27.8 16.3 Z"
-      stroke="#C59A4B"
-      strokeWidth="1.4"
-      strokeLinejoin="round"
     />
   </svg>
 );
@@ -141,7 +29,7 @@ const ApproachIcon = () => (
 const focusAreas = [
   {
     num: '01',
-    title: 'Joint health and mobility',
+    title: 'Joint Health',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path
@@ -183,7 +71,7 @@ const focusAreas = [
   },
   {
     num: '02',
-    title: 'Immunity and seasonal wellness',
+    title: 'Seasonal Immunity',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path
@@ -204,7 +92,7 @@ const focusAreas = [
   },
   {
     num: '03',
-    title: 'Digestive health',
+    title: 'Digestive Health',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path
@@ -231,7 +119,7 @@ const focusAreas = [
   },
   {
     num: '04',
-    title: 'Muscle recovery and fitness support',
+    title: 'Muscle & Recovery',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path
@@ -259,7 +147,7 @@ const focusAreas = [
   },
   {
     num: '05',
-    title: 'Overall physical and cognitive wellness',
+    title: 'Cognitive Wellness',
     icon: (
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <path
@@ -286,36 +174,72 @@ const focusAreas = [
   }
 ];
 
+const faqCategories = ['All', 'Product', 'Ingredients', 'Usage'];
+
 const faqItems = [
   {
+    num: '01',
+    category: 'Product',
     q: 'What is Golden Elixir?',
     a: 'Golden Elixir is RV Nutrifoods’ natural curcumin wellness supplement crafted in convenient single-serve 2 g sachets.'
   },
   {
+    num: '02',
+    category: 'Ingredients',
     q: 'What ingredients does it contain?',
     a: 'Turmeric extract (with 95% curcumin sourced from Meghalaya), ginger, black pepper, cardamom and cinnamon.'
   },
   {
+    num: '03',
+    category: 'Usage',
     q: 'How do I prepare Golden Elixir?',
     a: 'Open one 2 g sachet, mix into 150 ml hot water or warm milk, stir well and enjoy.'
   },
   {
+    num: '04',
+    category: 'Product',
     q: 'How many sachets are included?',
     a: 'Each box includes 30 sachets × 2 g (60 g net weight).'
   },
   {
+    num: '05',
+    category: 'Usage',
     q: 'Who can consume Golden Elixir?',
     a: 'Suitable for individuals above 5 years, with age-appropriate dosage. Pregnant women must consult their doctor first.'
   }
 ];
 
+const aboutHighlights = [
+  {
+    title: 'Meghalaya Sourced',
+    desc: 'Curcumin extracted from turmeric grown in Meghalaya, crafted for purity and natural potency.',
+    icon: Leaf
+  },
+  {
+    title: 'Pure & Thoughtful',
+    desc: 'Simple, clean formulations made with thoughtfully selected botanical ingredients for daily care.',
+    icon: Sparkles
+  },
+  {
+    title: 'Everyday Ritual',
+    desc: 'Convenient single-serve 2 g sachets that blend into hot water or milk in moments.',
+    icon: Clock
+  }
+];
+
 const AboutContact = () => {
-  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+  const [openFaqNum, setOpenFaqNum] = useState('01');
+  const [activeFaqCat, setActiveFaqCat] = useState('All');
+
+  const filteredFaqs =
+    activeFaqCat === 'All'
+      ? faqItems
+      : faqItems.filter((item) => item.category === activeFaqCat);
 
   return (
     <main className="about-contact-page" style={{ minHeight: '100vh', backgroundColor: '#FFF0DB', color: '#242824' }}>
-      {/* Full-Width Botanical Landscape Hero */}
-      <section className="hero">
+      {/* Full-Width Light Botanical Hero Banner */}
+      <section className="hero about-hero">
         <img
           src="/products/about-hero.jpg"
           alt="RV Nutrifoods natural botanical spices"
@@ -323,64 +247,22 @@ const AboutContact = () => {
         />
         <div
           aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(to right, rgba(241, 225, 201, 0.88) 0%, rgba(241, 225, 201, 0.58) 38%, rgba(241, 225, 201, 0) 68%)',
-            zIndex: 1,
-            pointerEvents: 'none'
-          }}
+          className="about-hero-scrim"
         />
-        <div className="container hero-container">
+        <div className="container hero-container about-hero-container">
           <div className="hero-content">
             <motion.div
               className="hero-text-block"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7 }}
             >
-              <span
-                className="hero-eyebrow"
-                style={{
-                  display: 'block',
-                  fontFamily: '"Space Grotesk", sans-serif',
-                  fontWeight: 600,
-                  fontSize: '14px',
-                  color: '#9C7E3B',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase'
-                }}
-              >
-                ABOUT RV NUTRIFOODS
-              </span>
-              <h1
-                className="hero-main-title"
-                style={{
-                  fontFamily: '"Cairo", sans-serif',
-                  fontWeight: 600,
-                  color: '#143420',
-                  lineHeight: 1.1,
-                  margin: '1rem 0',
-                  letterSpacing: '0.02em'
-                }}
-              >
+              <span className="about-hero-eyebrow">ABOUT RV NUTRIFOODS</span>
+              <h1 className="about-hero-title">
                 Rooted in nature.<br />Driven by purpose.
               </h1>
-              <div
-                className="bg-gradient-to-r from-[#B99A55] to-transparent"
-                style={{ width: '60px', height: '3px', margin: '1.5rem 0', borderRadius: '4px' }}
-              />
-              <p
-                className="hero-main-desc"
-                style={{
-                  fontFamily: '"Inter", sans-serif',
-                  fontWeight: 500,
-                  color: '#143420',
-                  lineHeight: 1.6,
-                  maxWidth: '500px',
-                  margin: 0
-                }}
-              >
+              <div className="about-hero-rule" aria-hidden="true" />
+              <p className="about-hero-desc">
                 RV Nutrifoods brings botanical ingredients into convenient everyday wellness routines.
               </p>
             </motion.div>
@@ -388,267 +270,339 @@ const AboutContact = () => {
         </div>
       </section>
 
-      {/* Our Story, Philosophy, Approach & Focus Areas */}
-      <section style={{ padding: '4rem 0', backgroundColor: '#FFF0DB' }}>
-        <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '3.5rem' }}>
-          {/* Our Story */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.65 }}
-            className="mobile-stack"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 'clamp(2rem, 5vw, 4.5rem)',
-              alignItems: 'center'
-            }}
-          >
-            <div style={{ borderRadius: '16px', overflow: 'hidden', aspectRatio: '4 / 3', backgroundColor: '#E5D3B8' }}>
-              <img
-                src="/ingredients/natural-spices.webp"
-                alt="Botanical spices"
-                loading="lazy"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-              />
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '13px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9C7E3B' }}>
-                OUR STORY
+      {/* Overlapping Deep-Green Highlights Bar */}
+      <div className="about-strip-wrap">
+        <div className="container">
+          <div className="about-strip">
+            <div className="about-strip-item">
+              <span className="about-strip-icon" aria-hidden="true">
+                <MapPin size={19} />
               </span>
-              <h2 style={{ fontFamily: '"Cairo", sans-serif', fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', fontWeight: 600, color: '#143420', margin: 0, lineHeight: 1.15 }}>
-                Everyday Botanical Wellness
+              <span>Sourced from Meghalaya</span>
+            </div>
+            <div className="about-strip-item">
+              <span className="about-strip-icon" aria-hidden="true">
+                <Leaf size={19} />
+              </span>
+              <span>95% Natural Curcumin</span>
+            </div>
+            <div className="about-strip-item">
+              <span className="about-strip-icon" aria-hidden="true">
+                <Clock size={19} />
+              </span>
+              <span>2 g Single-Serve Sachet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Small Editorial Promise Banner: Energize Your Essence with Nutrients */}
+      <section className="about-essence-band">
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.5 }}
+            className="about-essence-card"
+          >
+            <div className="about-essence-left">
+              <span className="about-essence-eyebrow">OUR PROMISE</span>
+              <h2 className="about-essence-heading">
+                Energize Your Essence <span className="about-essence-gold">with Nutrients.</span>
               </h2>
-              <p style={{ fontSize: '1.05rem', color: '#242824', lineHeight: 1.65, margin: 0 }}>
-                RV Nutrifoods brings botanical ingredients into convenient everyday wellness routines.
-              </p>
-              <p style={{ fontSize: '1.05rem', color: '#242824', lineHeight: 1.65, margin: 0 }}>
-                RV Nutrifoods aims to promote natural nutrition and holistic wellness through everyday consumption.
+              <p className="about-essence-desc">
+                Natural botanical nutrition crafted for your everyday wellness ritual.
               </p>
             </div>
+            <Link to="/shop" className="about-essence-btn">
+              Explore Products
+              <ArrowRight size={16} />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 3-Column Feature Cards + Our Story + Philosophy/Approach + Focus + FAQs */}
+      <section className="about-body-section">
+        <div className="container about-body-stack">
+          {/* 3-Column Centered Icon Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.55 }}
+            className="about-highlights-grid"
+          >
+            {aboutHighlights.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article key={item.title} className="about-highlight-card">
+                  <span className="about-highlight-circle" aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
+                  <h3 className="about-highlight-title">{item.title}</h3>
+                  <p className="about-highlight-desc">{item.desc}</p>
+                </article>
+              );
+            })}
           </motion.div>
 
-          {/* Our Philosophy & Approach */}
+          {/* Our Story with Offset Tilted Frame */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.65 }}
-            className="about-pillars-grid"
+            className="about-story-grid"
           >
-            <article className="about-pillar-card">
-              <BotanicalSprig className="about-sprig about-sprig--bl" />
-              <div className="about-pillar-content">
-                <div className="about-pillar-copy">
-                  <span className="about-card-eyebrow">OUR PHILOSOPHY</span>
-                  <h3 className="about-pillar-title">Simplicity First</h3>
-                  <p className="about-pillar-desc">
-                    Inspired by nature, focused on simplicity.
-                  </p>
-                </div>
-                <div className="about-pillar-icon">
-                  <PhilosophyIcon />
-                </div>
+            <div className="about-story-media">
+              <span className="about-story-frame-back" aria-hidden="true" />
+              <span className="about-story-frame-accent" aria-hidden="true" />
+              <div className="about-story-photo-wrap">
+                <img
+                  src="/ingredients/natural-spices.webp"
+                  alt="Botanical spices"
+                  loading="lazy"
+                  className="about-story-photo"
+                />
               </div>
-            </article>
-
-            <article className="about-pillar-card">
-              <BotanicalSprig className="about-sprig about-sprig--tr" />
-              <div className="about-pillar-content">
-                <div className="about-pillar-copy">
-                  <span className="about-card-eyebrow">OUR APPROACH</span>
-                  <h3 className="about-pillar-title">Thoughtful Formulations</h3>
-                  <p className="about-pillar-desc">
-                    Thoughtfully selected ingredients, convenient formulations and everyday wellness.
-                  </p>
-                </div>
-                <div className="about-pillar-icon">
-                  <ApproachIcon />
-                </div>
-              </div>
-            </article>
-          </motion.div>
-
-          {/* Focus Areas */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.65 }}
-            className="about-focus-card"
-          >
-            <BotanicalSprig className="about-sprig about-sprig--tr about-sprig--lg" />
-            <BotanicalSprig className="about-sprig about-sprig--bl about-sprig--sm" />
-            <div className="about-focus-inner">
-              <span className="about-card-eyebrow">FOCUS AREAS</span>
-              <h2 className="about-focus-heading">Supporting Everyday Wellness</h2>
-              <ul className="about-focus-grid">
-                {focusAreas.map((area) => (
-                  <li key={area.num} className="about-focus-tile">
-                    <div className="about-focus-tile-top">
-                      <span className="about-focus-tile-num">{area.num}</span>
-                      <span className="about-focus-tile-icon">{area.icon}</span>
-                    </div>
-                    <span className="about-focus-tile-label">{area.title}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-          </motion.div>
-
-          {/* FAQs */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.65 }}
-            style={{
-              backgroundColor: '#FBF5EC',
-              border: '1px solid rgba(20, 52, 32, 0.12)',
-              borderRadius: '16px',
-              padding: 'clamp(1.75rem, 3.5vw, 2.75rem)'
-            }}
-          >
-            <span
-              style={{
-                fontFamily: '"Space Grotesk", sans-serif',
-                fontSize: '13px',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: '#9C7E3B',
-                display: 'block',
-                marginBottom: '0.6rem'
-              }}
-            >
-              FAQS
-            </span>
-            <h2
-              style={{
-                fontFamily: '"Cairo", sans-serif',
-                fontSize: 'clamp(1.6rem, 2.8vw, 2.15rem)',
-                fontWeight: 600,
-                color: '#143420',
-                margin: '0 0 1.5rem 0',
-                lineHeight: 1.15
-              }}
-            >
-              Frequently Asked Questions
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {faqItems.map((item, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <div
-                    key={item.q}
-                    style={{
-                      backgroundColor: '#FFF0DB',
-                      border: '1px solid rgba(20, 52, 32, 0.12)',
-                      borderRadius: '12px',
-                      overflow: 'hidden'
-                    }}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      style={{
-                        width: '100%',
-                        background: 'none',
-                        border: 'none',
-                        padding: '1.1rem 1.25rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '1rem',
-                        textAlign: 'left',
-                        cursor: 'pointer',
-                        color: '#143420',
-                        fontFamily: '"Inter", sans-serif',
-                        fontWeight: 600,
-                        fontSize: '1rem'
-                      }}
-                    >
-                      <span>{item.q}</span>
-                      <span style={{ color: '#9C7E3B', flexShrink: 0, display: 'flex' }}>
-                        {isOpen ? <Minus size={18} /> : <Plus size={18} />}
-                      </span>
-                    </button>
-                    {isOpen && (
-                      <div
-                        style={{
-                          padding: '0 1.25rem 1.15rem 1.25rem',
-                          color: '#242824',
-                          fontSize: '0.96rem',
-                          lineHeight: 1.6
-                        }}
-                      >
-                        {item.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+            <div className="about-story-copy">
+              <span className="about-card-eyebrow">OUR STORY</span>
+              <h2 className="about-story-heading">Everyday Botanical Wellness</h2>
+              <p className="about-story-text">
+                RV Nutrifoods brings botanical ingredients into convenient everyday wellness routines. Rooted in tradition and crafted for modern life, every sachet makes holistic care effortless.
+              </p>
+              <p className="about-story-text">
+                RV Nutrifoods aims to promote natural nutrition and holistic wellness through everyday consumption — energizing your essence with nutrients sourced thoughtfully from nature.
+              </p>
+              <Link to="/shop" className="about-hero-btn-primary about-story-cta">
+                Explore Our Products
+              </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Featured Product */}
-      <section style={{ padding: '3.5rem 0 4rem 0', backgroundColor: '#FFF0DB' }}>
+      {/* Simplicity First + Organic Wave + Floating Sachet Blob + Focus Areas */}
+      <section className="simplicity-showcase">
+        <div className="simplicity-top">
+          <svg
+            className="simplicity-blob simplicity-blob--tr"
+            viewBox="0 0 420 380"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 155 48 C 228 16, 336 28, 378 104 C 418 178, 392 276, 318 322 C 244 368, 152 338, 108 268 C 66 200, 72 86, 155 48 Z"
+              fill="url(#simplicityWaveGold)"
+            />
+            <defs>
+              <linearGradient id="simplicityWaveGold" x1="110" y1="40" x2="365" y2="330" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#E6C995" stopOpacity="0.4" />
+                <stop offset="1" stopColor="#F5E1BE" stopOpacity="0.16" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg
+            className="simplicity-blob simplicity-blob--bl"
+            viewBox="0 0 360 320"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M 60 88 C 122 36, 224 46, 276 112 C 328 178, 316 254, 246 282 C 176 310, 78 292, 42 228 C 12 174, 18 124, 60 88 Z"
+              fill="url(#simplicityWaveCream)"
+            />
+            <defs>
+              <linearGradient id="simplicityWaveCream" x1="30" y1="80" x2="290" y2="280" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#E6C995" stopOpacity="0.32" />
+                <stop offset="1" stopColor="#F5E1BE" stopOpacity="0.12" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <div className="container simplicity-top-inner">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.65 }}
+              className="simplicity-grid"
+            >
+              <div className="simplicity-photo-frame">
+                <img
+                  src="/products/simplicity-ritual.jpg"
+                  alt="Warm morning golden herbal tea ritual"
+                  loading="lazy"
+                  className="simplicity-photo"
+                />
+              </div>
+
+              <div className="simplicity-copy">
+                <span className="simplicity-icon" aria-hidden="true">
+                  <DropBowlIcon />
+                </span>
+                <h2 className="simplicity-heading">Simplicity First</h2>
+                <p className="simplicity-tagline">
+                  Thoughtful Formulations. Everyday Wellness.
+                </p>
+                <p className="simplicity-sub">
+                  Inspired by nature, focused on simplicity.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Lower Focus Areas Band with Floating Organic Sachet Blob */}
+        <div className="simplicity-focus-band">
+          <div className="container simplicity-focus-container">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6 }}
+              className="simplicity-sachet-blob"
+            >
+              <img
+                src="/products/golden-elixir-sachets.webp"
+                alt="Golden Elixir sachets"
+                loading="lazy"
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6 }}
+              className="simplicity-focus-header"
+            >
+              <span className="about-card-eyebrow">FOCUS AREAS</span>
+              <h2 className="simplicity-focus-heading">Supporting Everyday Wellness</h2>
+            </motion.div>
+
+            <ul className="simplicity-focus-row">
+              {focusAreas.map((area, idx) => (
+                <motion.li
+                  key={area.num}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  className="simplicity-focus-item"
+                >
+                  <span className="simplicity-focus-icon">{area.icon}</span>
+                  <span className="simplicity-focus-num">{area.num}</span>
+                  <span className="simplicity-focus-label">{area.title}</span>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="about-body-section about-faq-band">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.65 }}
-            className="mobile-stack"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: 'clamp(2rem, 5vw, 4.5rem)',
-              alignItems: 'center',
-              width: '100%'
-            }}
+            className="about-faq-shell"
           >
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem' }}>
-              <span style={{ fontFamily: '"Space Grotesk", sans-serif', fontSize: '13px', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#9C7E3B' }}>
-                FEATURED PRODUCT
-              </span>
-              <h2 style={{ fontFamily: '"Cairo", sans-serif', fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', fontWeight: 600, color: '#143420', margin: 0, lineHeight: 1.15 }}>
-                Golden Elixir
-              </h2>
-              <p style={{ fontSize: '1.05rem', color: '#242824', lineHeight: 1.6, margin: '0 0 0.75rem 0' }}>
-                Golden Elixir — Enriched with Natural Curcumin.
-              </p>
-              <Link
-                to="/product/1"
-                className="btn hero-btn"
-                style={{
-                  fontFamily: '"Space Grotesk", sans-serif',
-                  fontWeight: 600,
-                  fontSize: '16px',
-                  display: 'inline-block',
-                  backgroundColor: '#143420',
-                  color: '#FFFFFF',
-                  border: '1px solid #143420',
-                  borderRadius: '6px',
-                  padding: '0.85rem 1.75rem',
-                  textDecoration: 'none'
-                }}
-              >
-                Shop Golden Elixir
-              </Link>
-            </div>
+            <div className="about-faq-grid">
+              {/* Left Intro + Clean Underline Filter Tabs */}
+              <div className="about-faq-aside">
+                <span className="about-card-eyebrow">FAQS</span>
+                <h2 className="about-faq-heading">Frequently Asked Questions</h2>
+                <p className="about-faq-sub">
+                  Quick answers about Golden Elixir, our Meghalaya-sourced botanicals, and everyday preparation.
+                </p>
 
-            <div style={{ borderRadius: '16px', overflow: 'hidden', aspectRatio: '5 / 4', backgroundColor: '#FBF5EC' }}>
-              <img
-                src="/products/golden-elixir-box.webp"
-                alt="RV Nutrifoods Golden Elixir"
-                loading="lazy"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-              />
+                <div className="about-faq-filters" role="tablist" aria-label="Filter FAQs">
+                  {faqCategories.map((cat) => {
+                    const isActive = activeFaqCat === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`about-faq-pill ${isActive ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setActiveFaqCat(cat);
+                          const nextList =
+                            cat === 'All'
+                              ? faqItems
+                              : faqItems.filter((i) => i.category === cat);
+                          setOpenFaqNum(nextList[0]?.num || null);
+                        }}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <Link to="/science" className="about-faq-cta-inline">
+                  Explore Ingredients
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+
+              {/* Right Interactive Accordion */}
+              <div className="about-faq-list">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {filteredFaqs.map((item) => {
+                    const isOpen = openFaqNum === item.num;
+                    return (
+                      <motion.div
+                        key={item.num}
+                        layout
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.25 }}
+                        className={`about-faq-item ${isOpen ? 'is-open' : ''}`}
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          className="about-faq-trigger"
+                          onClick={() => setOpenFaqNum(isOpen ? null : item.num)}
+                        >
+                          <span className="about-faq-num">{item.num}</span>
+                          <span className="about-faq-q-wrap">
+                            <span className="about-faq-tag">{item.category}</span>
+                            <span className="about-faq-question">{item.q}</span>
+                          </span>
+                          <span className="about-faq-icon" aria-hidden="true">
+                            <Plus size={16} />
+                          </span>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                              style={{ overflow: 'hidden' }}
+                            >
+                              <div className="about-faq-answer">{item.a}</div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    );
+                  })}
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
         </div>

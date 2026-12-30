@@ -31,6 +31,62 @@ const initialProducts = [
     stock: 100,
     flavors: ["Original Spice Blend"],
     sizes: ["30 Sachets × 2g | 60g"]
+  },
+  {
+    id: 4,
+    name: "Curcumin Gummies",
+    subtitle: "Supports Immunity & Wellness",
+    price: 600, // Placeholder — replace with final price
+    priceLabel: "₹600",
+    packSize: "60 Vegetarian Gummies",
+    image: "/products/curcumin-gummies.jpg",
+    hoverImage: "/products/curcumin-gummies.jpg",
+    servings: "60 Vegetarian Gummies",
+    flavors: ["Original"],
+    sizes: ["60 Vegetarian Gummies"],
+    stock: 100
+  },
+  {
+    id: 5,
+    name: "Seabuckthorn Biotin Gummies",
+    subtitle: "For Hair, Skin & Nails Strength",
+    price: 600, // Placeholder — replace with final price
+    priceLabel: "₹600",
+    packSize: "60 Vegetarian Gummies",
+    image: "/products/seabuckthorn-biotin-gummies.jpg",
+    hoverImage: "/products/seabuckthorn-biotin-gummies.jpg",
+    servings: "60 Vegetarian Gummies",
+    flavors: ["Original"],
+    sizes: ["60 Vegetarian Gummies"],
+    stock: 100
+  },
+  {
+    id: 6,
+    name: "Acidity Relief Gummies",
+    subtitle: "Fast-Acting Digestive Support",
+    price: 600, // Placeholder — replace with final price
+    priceLabel: "₹600",
+    packSize: "60 Vegetarian Gummies",
+    image: "/products/acidity-relief-gummies.jpg",
+    hoverImage: "/products/acidity-relief-gummies.jpg",
+    servings: "60 Vegetarian Gummies",
+    flavors: ["Original"],
+    sizes: ["60 Vegetarian Gummies"],
+    stock: 100
+  },
+  {
+    id: 7,
+    name: "Acidity Relief Powder",
+    subtitle: "Natural & Fast-Acting",
+    price: 600, // Placeholder — replace with final price
+    priceLabel: "₹600",
+    packSize: "15 Single-Serve Sachets",
+    image: "/products/acidity-relief-powder.jpg",
+    hoverImage: "/products/acidity-relief-powder.jpg",
+    servings: "15 Single-Serve Sachets",
+    flavors: ["Original"],
+    sizes: ["15 Single-Serve Sachets"],
+    stock: 100
   }
 ];
 

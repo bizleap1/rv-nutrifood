@@ -3,7 +3,6 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Plus, Minus, Leaf, Package, ShoppingBag, Check } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { AppContext } from '../context/AppContext';
-import NotifyMeButton from '../components/NotifyMeButton';
 
 const galleryImages = [
   { src: '/products/golden-elixir-box.webp', alt: 'Golden Elixir Box' },
@@ -13,16 +12,28 @@ const galleryImages = [
 
 const upcomingProducts = [
   {
-    id: 'upcoming-capsules',
-    name: 'Wellness Capsules',
+    id: 'upcoming-curcumin-gummies',
+    name: 'Curcumin Gummies',
     subtitle: 'RV Nutrifoods',
-    image: '/products/wellness-capsules.jpg'
+    image: '/products/curcumin-gummies.jpg'
   },
   {
-    id: 'upcoming-powder',
-    name: 'Nutrition Powder',
+    id: 'upcoming-seabuckthorn-biotin-gummies',
+    name: 'Seabuckthorn Biotin Gummies',
     subtitle: 'RV Nutrifoods',
-    image: '/products/nutrition-powder.jpg'
+    image: '/products/seabuckthorn-biotin-gummies.jpg'
+  },
+  {
+    id: 'upcoming-acidity-relief-gummies',
+    name: 'Acidity Relief Gummies',
+    subtitle: 'RV Nutrifoods',
+    image: '/products/acidity-relief-gummies.jpg'
+  },
+  {
+    id: 'upcoming-acidity-relief-powder',
+    name: 'Acidity Relief Powder',
+    subtitle: 'RV Nutrifoods',
+    image: '/products/acidity-relief-powder.jpg'
   }
 ];
 
@@ -527,7 +538,7 @@ const ProductDetail = () => {
                 style={{
                   width: '120px',
                   height: '120px',
-                  backgroundColor: '#FAF9F5',
+                  backgroundColor: '#F3EEE4',
                   borderRadius: '12px',
                   overflow: 'hidden',
                   flexShrink: 0,
@@ -538,29 +549,48 @@ const ProductDetail = () => {
                   src={item.image}
                   alt={item.name}
                   loading="lazy"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: 0.42, filter: 'grayscale(22%)' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
               <div>
-                <span
-                  style={{
-                    fontSize: '0.7rem',
-                    fontWeight: '700',
-                    color: '#143420',
-                    backgroundColor: '#E9EDE5',
-                    padding: '0.25rem 0.6rem',
-                    borderRadius: '4px',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    display: 'inline-block',
-                    marginBottom: '0.6rem'
-                  }}
-                >
-                  Coming Soon
-                </span>
                 <h4 style={{ fontSize: '1.2rem', fontWeight: '600', color: '#143420', margin: '0 0 0.25rem 0' }}>{item.name}</h4>
-                <p style={{ opacity: 0.75, fontSize: '0.9rem', color: '#242824', margin: '0 0 0.75rem 0' }}>{item.subtitle}</p>
-                <NotifyMeButton productName={item.name} />
+                <p style={{ opacity: 0.75, fontSize: '0.9rem', color: '#242824', margin: '0 0 0.4rem 0' }}>{item.subtitle}</p>
+                <div style={{ fontSize: '1rem', fontWeight: '700', color: '#143420', marginBottom: '0.7rem' }}>₹600</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Link
+                    to="/shop"
+                    style={{
+                      padding: '0.55rem 1.15rem',
+                      backgroundColor: '#143420',
+                      color: '#FFFFFF',
+                      border: '1px solid #143420',
+                      borderRadius: '6px',
+                      fontSize: '0.72rem',
+                      fontWeight: '700',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    Shop Now
+                  </Link>
+                  <button
+                    type="button"
+                    aria-label="Add to Cart"
+                    onClick={() => addCartItem(products.find(p => p.name === item.name) || { ...item, price: 600 }, 1, 'Original', 'Standard')}
+                    style={{
+                      padding: '0.5rem',
+                      background: 'transparent',
+                      border: '1px solid #143420',
+                      borderRadius: '6px',
+                      color: '#143420',
+                      display: 'inline-flex',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <ShoppingBag size={15} />
+                  </button>
+                </div>
               </div>
             </div>
           ))}

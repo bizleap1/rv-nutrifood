@@ -56,7 +56,7 @@ const Account = () => {
     return (
       <motion.main
         className="account-login-page"
-        style={{ paddingTop: 'calc(var(--header-height) + 4rem)', paddingBottom: '6rem', minHeight: '85vh', background: '#FAF9F5' }}
+        style={{ paddingTop: 'calc(var(--header-height) + 4rem)', paddingBottom: '6rem', minHeight: '85vh', background: '#FFF0DB' }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -190,7 +190,7 @@ const Account = () => {
   return (
     <motion.main
       className="account-dashboard-page"
-      style={{ paddingTop: 'calc(var(--header-height) + 3rem)', paddingBottom: '5rem', minHeight: '90vh', background: '#FAF9F5' }}
+      style={{ paddingTop: 'calc(var(--header-height) + 3rem)', paddingBottom: '5rem', minHeight: '90vh', background: '#FFF0DB' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}

@@ -1,7 +1,36 @@
-import React, { useState, useEffect, useContext } from 'react';
+import { useState, useEffect, useContext, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { User, ShoppingBag, Menu, X, Plus, Minus, Trash2, Shield } from 'lucide-react';
+import { User, ShoppingBag, Menu, X, Plus, Minus, Trash2, Shield, ChevronDown, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { AppContext } from '../context/AppContext';
+
+const shopMenuProducts = [
+  {
+    id: 'golden-elixir',
+    name: 'Golden Elixir',
+    to: '/product/1'
+  },
+  {
+    id: 'coming-soon-curcumin-gummies',
+    name: 'Curcumin Gummies',
+    to: '/shop#coming-soon-curcumin-gummies'
+  },
+  {
+    id: 'coming-soon-seabuckthorn-biotin-gummies',
+    name: 'Seabuckthorn Biotin Gummies',
+    to: '/shop#coming-soon-seabuckthorn-biotin-gummies'
+  },
+  {
+    id: 'coming-soon-acidity-relief-gummies',
+    name: 'Acidity Relief Gummies',
+    to: '/shop#coming-soon-acidity-relief-gummies'
+  },
+  {
+    id: 'coming-soon-acidity-relief-powder',
+    name: 'Acidity Relief Powder',
+    to: '/shop#coming-soon-acidity-relief-powder'
+  }
+];
 
 const Header = () => {
   const { cart, removeCartItem, updateCartItemQty, clearCart, user, updateUserRole } = useContext(AppContext);
@@ -13,6 +42,30 @@ const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [headerState, setHeaderState] = useState(isSolidPage ? 'solid' : 'transparent');
   const [cartOpen, setCartOpen] = useState(false);
+  const [shopMenuOpen, setShopMenuOpen] = useState(false);
+  const [mobileShopOpen, setMobileShopOpen] = useState(false);
+  const shopCloseTimer = useRef(null);
+
+  const openShopMenu = () => {
+    if (shopCloseTimer.current) {
+      window.clearTimeout(shopCloseTimer.current);
+      shopCloseTimer.current = null;
+    }
+    setShopMenuOpen(true);
+  };
+
+  const scheduleCloseShopMenu = () => {
+    if (shopCloseTimer.current) window.clearTimeout(shopCloseTimer.current);
+    shopCloseTimer.current = window.setTimeout(() => {
+      setShopMenuOpen(false);
+    }, 120);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (shopCloseTimer.current) window.clearTimeout(shopCloseTimer.current);
+    };
+  }, []);
 
   // Close mobile menu on resize back to desktop
   useEffect(() => {
@@ -64,11 +117,12 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [location.pathname, mobileOpen, cartOpen]);
 
-  // Listen for ESC key to close cart
+  // Listen for ESC key to close cart & shop dropdown
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setCartOpen(false);
+        setShopMenuOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -112,7 +166,8 @@ const Header = () => {
       )}
 
       <div
-        className={`header-wrapper ${mobileOpen ? 'solid' : headerState}`}
+        className={`header-wrapper ${mobileOpen || shopMenuOpen ? 'solid' : headerState} ${shopMenuOpen ? 'mega-open' : ''}`}
+        onMouseLeave={scheduleCloseShopMenu}
       >
         <header className="header container">
           <Link to="/" className="header-logo" aria-label="RV Nutrifoods home" style={{ textDecoration: 'none' }}>
@@ -120,15 +175,85 @@ const Header = () => {
           </Link>
 
           <nav className="header-nav" aria-label="Main navigation">
-            {navLinks.map(link => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={location.pathname === link.href ? 'active-nav-link' : ''}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map(link => {
+              if (link.href === '/shop') {
+                return (
+                  <div
+                    key={link.href}
+                    className="shop-nav-trigger-wrap"
+                    onMouseEnter={openShopMenu}
+                    onMouseLeave={scheduleCloseShopMenu}
+                  >
+                    <Link
+                      to={link.href}
+                      className={`shop-nav-trigger ${location.pathname === link.href ? 'active-nav-link' : ''}`}
+                      aria-expanded={shopMenuOpen}
+                      aria-haspopup="true"
+                      onFocus={openShopMenu}
+                      onClick={() => setShopMenuOpen(false)}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        size={14}
+                        className={`shop-nav-chevron ${shopMenuOpen ? 'is-open' : ''}`}
+                        aria-hidden="true"
+                      />
+                    </Link>
+
+                    <AnimatePresence>
+                      {shopMenuOpen && (
+                        <motion.div
+                          className="shop-mega-panel"
+                          initial={{ opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                          onMouseEnter={openShopMenu}
+                          onMouseLeave={scheduleCloseShopMenu}
+                          role="menu"
+                          aria-label="Shop products"
+                        >
+                          <div className="shop-mega-head">
+                            <span className="shop-mega-eyebrow">Our Products</span>
+                          </div>
+                          <div className="shop-mega-grid">
+                            {shopMenuProducts.map((item) => (
+                              <Link
+                                key={item.id}
+                                to={item.to}
+                                className="shop-mega-link"
+                                role="menuitem"
+                                onClick={() => setShopMenuOpen(false)}
+                              >
+                                {item.name}
+                              </Link>
+                            ))}
+                          </div>
+                          <Link
+                            to="/shop"
+                            className="shop-mega-all-link"
+                            onClick={() => setShopMenuOpen(false)}
+                          >
+                            View All Products
+                            <ArrowRight size={13} />
+                          </Link>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={location.pathname === link.href ? 'active-nav-link' : ''}
+                  onMouseEnter={scheduleCloseShopMenu}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="header-icons">
@@ -158,13 +283,52 @@ const Header = () => {
           <div className="mobile-nav-backdrop" onClick={() => setMobileOpen(false)} style={{ position: 'fixed', top: 'var(--header-height)', left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 89, backdropFilter: 'blur(4px)', touchAction: 'none' }} />
           <nav className="mobile-nav" aria-label="Mobile navigation" style={{ paddingTop: '1.5rem' }}>
             <ul>
-              {navLinks.map(link => (
-                <li key={link.href}>
-                  <Link to={link.href} onClick={() => setMobileOpen(false)}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {navLinks.map(link => {
+                if (link.href === '/shop') {
+                  return (
+                    <li key={link.href}>
+                      <div className="mobile-shop-row">
+                        <Link to={link.href} onClick={() => setMobileOpen(false)}>
+                          {link.label}
+                        </Link>
+                        <button
+                          type="button"
+                          className="mobile-shop-toggle"
+                          aria-label="Toggle product list"
+                          aria-expanded={mobileShopOpen}
+                          onClick={() => setMobileShopOpen(prev => !prev)}
+                        >
+                          <ChevronDown size={18} className={`shop-nav-chevron ${mobileShopOpen ? 'is-open' : ''}`} />
+                        </button>
+                      </div>
+                      {mobileShopOpen && (
+                        <ul className="mobile-shop-sublist">
+                          {shopMenuProducts.map(item => (
+                            <li key={item.id}>
+                              <Link
+                                to={item.to}
+                                onClick={() => {
+                                  setMobileOpen(false);
+                                  setMobileShopOpen(false);
+                                }}
+                              >
+                                {item.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                }
+                return (
+                  <li key={link.href}>
+                    <Link to={link.href} onClick={() => setMobileOpen(false)}>
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
               {user && user.loggedIn && user.role === 'Administrator' && (
                 <li><Link to="/admin" onClick={() => setMobileOpen(false)}>Admin Panel</Link></li>
               )}
